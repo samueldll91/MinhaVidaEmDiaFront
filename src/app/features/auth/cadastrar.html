@@ -1,0 +1,100 @@
+<main class="pagina">
+  <app-logo />
+
+  <div class="cartao">
+    <div class="cabecalho">
+      <h1>Criar sua conta</h1>
+      <p class="muted">Leva menos de um minuto.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      @if (erroApi(); as mensagemApi) {
+        <div class="aviso aviso-erro" role="alert">{{ mensagemApi }}</div>
+      }
+
+      <div class="campo">
+        <label for="nome">Nome</label>
+        <input
+          id="nome"
+          type="text"
+          formControlName="nome"
+          autocomplete="name"
+          [attr.aria-invalid]="invalido('nome')"
+          [attr.aria-describedby]="invalido('nome') ? 'nome-erro' : null"
+        />
+        @if (invalido('nome')) {
+          <span class="campo-erro" id="nome-erro">{{ mensagem('nome') }}</span>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          inputmode="email"
+          [attr.aria-invalid]="invalido('email')"
+          [attr.aria-describedby]="invalido('email') ? 'email-erro' : null"
+        />
+        @if (invalido('email')) {
+          <span class="campo-erro" id="email-erro">{{ mensagem('email') }}</span>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <div class="campo-senha">
+          <input
+            id="senha"
+            [type]="verSenha() ? 'text' : 'password'"
+            formControlName="senha"
+            autocomplete="new-password"
+            [attr.aria-invalid]="invalido('senha')"
+            [attr.aria-describedby]="invalido('senha') ? 'senha-erro' : 'senha-ajuda'"
+          />
+          <button
+            type="button"
+            class="btn-olho"
+            (click)="verSenha.set(!verSenha())"
+            [attr.aria-label]="verSenha() ? 'Ocultar senha' : 'Mostrar senha'"
+            [attr.aria-pressed]="verSenha()"
+          >
+            <svg class="ic" [lucideIcon]="verSenha() ? 'eye-off' : 'eye'"></svg>
+          </button>
+        </div>
+        @if (invalido('senha')) {
+          <span class="campo-erro" id="senha-erro">{{ mensagem('senha') }}</span>
+        } @else {
+          <span class="campo-ajuda" id="senha-ajuda">Mínimo de 8 caracteres.</span>
+        }
+      </div>
+
+      <div class="campo">
+        <div class="aceite">
+          <input
+            id="aceite"
+            type="checkbox"
+            formControlName="aceite"
+            [attr.aria-invalid]="invalido('aceite')"
+            [attr.aria-describedby]="invalido('aceite') ? 'aceite-erro' : null"
+          />
+          <label for="aceite">
+            Li e aceito a
+            <a routerLink="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.
+          </label>
+        </div>
+        @if (invalido('aceite')) {
+          <span class="campo-erro" id="aceite-erro">{{ mensagem('aceite') }}</span>
+        }
+      </div>
+
+      <button class="btn btn-primario btn-bloco" type="submit" [disabled]="enviando()">
+        {{ enviando() ? 'Criando conta...' : 'Criar conta' }}
+      </button>
+    </form>
+
+    <p class="rodape-form">Já tem conta? <a routerLink="/entrar">Entrar</a></p>
+  </div>
+</main>

@@ -1,0 +1,64 @@
+<main class="pagina">
+  <app-logo />
+
+  <div class="cartao">
+    <div class="cabecalho">
+      <h1>Entrar</h1>
+      <p class="muted">Bem-vindo de volta.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      @if (erroApi(); as mensagemApi) {
+        <div class="aviso aviso-erro" role="alert">{{ mensagemApi }}</div>
+      }
+
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          autocomplete="username"
+          inputmode="email"
+          [attr.aria-invalid]="invalido('email')"
+          [attr.aria-describedby]="invalido('email') ? 'email-erro' : null"
+        />
+        @if (invalido('email')) {
+          <span class="campo-erro" id="email-erro">{{ mensagem('email') }}</span>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <div class="campo-senha">
+          <input
+            id="senha"
+            [type]="verSenha() ? 'text' : 'password'"
+            formControlName="senha"
+            autocomplete="current-password"
+            [attr.aria-invalid]="invalido('senha')"
+            [attr.aria-describedby]="invalido('senha') ? 'senha-erro' : null"
+          />
+          <button
+            type="button"
+            class="btn-olho"
+            (click)="verSenha.set(!verSenha())"
+            [attr.aria-label]="verSenha() ? 'Ocultar senha' : 'Mostrar senha'"
+            [attr.aria-pressed]="verSenha()"
+          >
+            <svg class="ic" [lucideIcon]="verSenha() ? 'eye-off' : 'eye'"></svg>
+          </button>
+        </div>
+        @if (invalido('senha')) {
+          <span class="campo-erro" id="senha-erro">{{ mensagem('senha') }}</span>
+        }
+      </div>
+
+      <button class="btn btn-primario btn-bloco" type="submit" [disabled]="enviando()">
+        {{ enviando() ? 'Entrando...' : 'Entrar' }}
+      </button>
+    </form>
+
+    <p class="rodape-form">Ainda não tem conta? <a routerLink="/cadastrar">Criar conta</a></p>
+  </div>
+</main>

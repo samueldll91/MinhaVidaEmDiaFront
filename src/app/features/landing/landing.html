@@ -1,0 +1,61 @@
+<header class="topo">
+  <div class="conteudo topo-interno">
+    <app-logo />
+    <nav class="topo-acoes" aria-label="Acesso">
+      <a class="btn btn-texto" routerLink="/entrar">Entrar</a>
+      <a class="btn btn-primario" routerLink="/cadastrar">Criar conta</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="heroi conteudo">
+    <h1>Conte o que você precisa resolver. Nós ajudamos a organizar o caminho.</h1>
+    <p class="subtitulo">
+      Escolha uma situação da sua vida, responda algumas perguntas e receba um plano com etapas,
+      tarefas e prazos.
+    </p>
+    <div class="heroi-acoes">
+      <a class="btn btn-primario" routerLink="/cadastrar">Criar conta</a>
+      <a class="btn btn-secundario" routerLink="/entrar">Já tenho conta</a>
+    </div>
+  </section>
+
+  <section class="secao conteudo" aria-labelledby="como-funciona">
+    <h2 id="como-funciona">Como funciona</h2>
+    <ol class="passos">
+      @for (passo of passos; track passo.titulo; let i = $index) {
+        <li class="passo">
+          <span class="passo-numero">{{ i + 1 }}</span>
+          <h3>{{ passo.titulo }}</h3>
+          <p class="muted">{{ passo.texto }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="secao conteudo" aria-labelledby="situacoes">
+    <h2 id="situacoes">Situações</h2>
+    <div class="situacoes">
+      @for (situacao of situacoes; track situacao.nome) {
+        <article class="cartao situacao">
+          <span class="tile"><svg class="ic" [lucideIcon]="situacao.icone"></svg></span>
+          <div class="situacao-texto">
+            <h3>{{ situacao.nome }}</h3>
+            <p class="muted small">{{ situacao.texto }}</p>
+            @if (!situacao.disponivel) {
+              <span class="selo selo-neutro">Em breve</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="conteudo rodape-interno">
+    <span class="muted small">© {{ ano }} Minha Vida em Dia</span>
+    <a class="small" routerLink="/privacidade">Política de Privacidade</a>
+  </div>
+</footer>

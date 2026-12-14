@@ -1,1 +1,204 @@
-/* You can add global styles to this file, and also import other style files */
+/* Fonte Inter, hospedada localmente (pacote @fontsource-variable/inter) */
+@import '@fontsource-variable/inter/index.css';
+
+/* ---------- Tokens de design: Minha Vida em Dia ---------- */
+:root {
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Superfícies e texto */
+  --bg: #FAF9F7;
+  --surface: #FFFFFF;
+  --border: #E7E4DE;
+  --text: #1F2430;
+  --muted: #6B7280;
+
+  /* Marca e estados */
+  --primary: #197A62;
+  --primary-soft: #E6F2EE;
+  --on-primary: #FFFFFF;
+  --warn-bg: #FBF0DC;
+  --warn-text: #7A4E0A;
+  --danger: #C23A3A;
+  --danger-soft: #FBE9E9;
+
+  /* Forma */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(31, 36, 48, .06);
+
+  /* Espaçamento: escala de 4px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  color-scheme: light;
+}
+
+/* Modo escuro: segue o sistema, a menos que o tema seja forçado para claro */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #14181F;
+    --surface: #1C222B;
+    --border: #2C3440;
+    --text: #EEF0F3;
+    --muted: #9AA3B0;
+    --primary: #4FB89B;
+    --primary-soft: #1B3A33;
+    --on-primary: #0E1A16;
+    --warn-bg: #3A2D14;
+    --warn-text: #F2C98A;
+    --danger: #F08080;
+    --danger-soft: #3A2020;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #14181F;
+  --surface: #1C222B;
+  --border: #2C3440;
+  --text: #EEF0F3;
+  --muted: #9AA3B0;
+  --primary: #4FB89B;
+  --primary-soft: #1B3A33;
+  --on-primary: #0E1A16;
+  --warn-bg: #3A2D14;
+  --warn-text: #F2C98A;
+  --danger: #F08080;
+  --danger-soft: #3A2020;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 600; line-height: 1.25; }
+h1 { font-size: 28px; letter-spacing: -.022em; }
+h2 { font-size: 20px; letter-spacing: -.015em; }
+h3 { font-size: 16px; letter-spacing: -.01em; }
+
+a { color: var(--primary); }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+/* Ícones Lucide: tamanho e traço padrão do projeto */
+.ic {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke-width: 1.75;
+}
+
+/* ---------- Componentes de uso geral ---------- */
+
+/* Botões: um único primário por tela */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .15s, border-color .15s;
+}
+.btn-primario { background: var(--primary); color: var(--on-primary); }
+.btn-primario:hover:not(:disabled) { filter: brightness(1.06); }
+.btn-secundario { background: var(--surface); border-color: var(--border); }
+.btn-secundario:hover:not(:disabled) { border-color: var(--muted); }
+.btn-texto:hover:not(:disabled) { background: var(--primary-soft); }
+.btn-bloco { width: 100%; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Campos de formulário: rótulo sempre visível, erro logo abaixo */
+.campo { display: grid; gap: 6px; }
+.campo label { font-size: 14px; font-weight: 500; }
+.campo input:not([type='checkbox']) {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 16px; /* 16px evita o zoom automático ao focar no iPhone */
+}
+.campo input:not([type='checkbox']):focus-visible { outline-offset: 0; border-color: var(--primary); }
+.campo input[aria-invalid='true'] { border-color: var(--danger); }
+.campo-erro { color: var(--danger); font-size: 13px; }
+.campo-ajuda { color: var(--muted); font-size: 13px; }
+
+.aviso { padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); font-size: 14px; }
+.aviso-erro { background: var(--danger-soft); color: var(--danger); border-left: 4px solid var(--danger); }
+.aviso-atencao { background: var(--warn-bg); color: var(--warn-text); border-left: 4px solid var(--warn-text); }
+
+.cartao {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-5);
+}
+
+.selo {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.selo-neutro { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+/* Quadrado suave que abriga um ícone */
+.tile {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.tile .ic { width: 20px; height: 20px; }
+
+@media (max-width: 760px) {
+  h1 { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

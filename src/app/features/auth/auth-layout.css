@@ -1,0 +1,40 @@
+:host { display: block; min-height: 100vh; }
+
+.pagina {
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-4);
+}
+
+.cartao { width: 100%; max-width: 420px; display: grid; gap: var(--space-5); }
+
+.cabecalho { display: grid; gap: var(--space-1); }
+
+form { display: grid; gap: var(--space-4); }
+
+.rodape-form { text-align: center; font-size: 14px; color: var(--muted); }
+
+/* Campo de senha com o botão de mostrar e ocultar */
+.campo-senha { position: relative; }
+.campo-senha input { padding-right: 48px !important; }
+.btn-olho {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: var(--radius-sm);
+}
+.btn-olho:hover { color: var(--text); }
+
+.aceite { display: flex; align-items: flex-start; gap: var(--space-3); font-size: 14px; }
+.aceite input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--primary); flex: none; }
+.aceite label { font-weight: 400; }
