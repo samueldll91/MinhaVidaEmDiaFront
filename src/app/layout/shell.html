@@ -1,0 +1,33 @@
+<div class="casca">
+  <nav class="lateral" aria-label="Principal">
+    <app-logo class="logo-lateral" />
+
+    @for (item of itens; track item.rota) {
+      <a class="item" [routerLink]="item.rota" routerLinkActive="ativo" ariaCurrentWhenActive="page">
+        <svg class="ic" [lucideIcon]="item.icone"></svg>
+        <span>{{ item.rotulo }}</span>
+      </a>
+    }
+
+    <div class="usuario">
+      <span class="nome">{{ nome() }}</span>
+      <button class="btn btn-texto sair" type="button" (click)="sair()">
+        <svg class="ic" lucideIcon="log-out"></svg>
+        Sair
+      </button>
+    </div>
+  </nav>
+
+  <div class="area">
+    <header class="topo-mobile">
+      <app-logo />
+      <button class="btn-sair-mobile" type="button" (click)="sair()" aria-label="Sair">
+        <svg class="ic" lucideIcon="log-out"></svg>
+      </button>
+    </header>
+
+    <main class="conteudo">
+      <router-outlet />
+    </main>
+  </div>
+</div>

@@ -20,7 +20,8 @@ import {
   LucidePlane,
   LucidePlus,
   LucideReceipt,
-  LucideTriangleAlert
+  LucideTriangleAlert,
+  LucideWallet
 } from '@lucide/angular';
 
 import { routes } from './app.routes';
@@ -54,7 +55,8 @@ export const appConfig: ApplicationConfig = {
       LucidePlane,
       LucidePlus,
       LucideReceipt,
-      LucideTriangleAlert
+      LucideTriangleAlert,
+      LucideWallet
     )
   ]
 };

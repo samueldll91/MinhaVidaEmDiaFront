@@ -1,35 +1,24 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { AuthService } from '../../core/auth/auth.service';
-import { Logo } from '../../shared/logo/logo';
 
-// Temporário: marca o destino do login até a tela inicial de verdade (entrega 5.6)
+// Temporário: a tela inicial de verdade (com planos, tarefas e progresso) chega na entrega 5.6
 @Component({
   selector: 'app-dashboard-provisorio',
-  imports: [Logo],
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <main class="pagina">
-      <app-logo />
+    <section class="bloco">
       <h1>Olá, {{ primeiroNome() }}.</h1>
-      <p class="muted">Você entrou com sucesso. A tela inicial de verdade chega na entrega 5.6.</p>
-      <button class="btn btn-secundario" type="button" (click)="sair()">Sair</button>
-    </main>
+      <p class="muted">O que você quer resolver hoje?</p>
+      <a class="btn btn-primario" routerLink="/situacoes">Escolher uma situação</a>
+    </section>
   `,
-  styles: `
-    .pagina { max-width: 680px; margin: 0 auto; padding: var(--space-6) var(--space-4); display: grid; gap: var(--space-4); justify-items: start; }
-  `
+  styles: `.bloco { display: grid; gap: var(--space-3); justify-items: start; }`
 })
 export class DashboardProvisorio {
   private readonly auth = inject(AuthService);
-  private readonly router = inject(Router);
 
-  protected primeiroNome(): string {
-    return this.auth.usuario()?.nome.split(' ')[0] ?? '';
-  }
-
-  protected sair(): void {
-    this.auth.sair().subscribe(() => void this.router.navigateByUrl('/'));
-  }
+  protected readonly primeiroNome = computed(() => this.auth.usuario()?.nome.split(' ')[0] ?? '');
 }

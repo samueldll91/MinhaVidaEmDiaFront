@@ -29,12 +29,50 @@ export const routes: Routes = [
     loadComponent: () => import('./features/legal/privacidade').then(m => m.Privacidade)
   },
 
-  // Área logada. Temporário: a tela inicial de verdade chega na entrega 5.6
+  // Área logada: todas as telas abaixo usam a casca (barra lateral e barra inferior)
   {
-    path: 'inicio',
-    title: 'Início | Minha Vida em Dia',
+    path: '',
     canActivate: [autenticadoGuard],
-    loadComponent: () => import('./features/dashboard/dashboard-provisorio').then(m => m.DashboardProvisorio)
+    loadComponent: () => import('./layout/shell').then(m => m.Shell),
+    children: [
+      {
+        path: 'inicio',
+        title: 'Início | Minha Vida em Dia',
+        loadComponent: () => import('./features/dashboard/dashboard-provisorio').then(m => m.DashboardProvisorio)
+      },
+      {
+        path: 'situacoes',
+        title: 'Situações | Minha Vida em Dia',
+        loadComponent: () => import('./features/catalog/catalogo').then(m => m.Catalogo)
+      },
+      {
+        path: 'situacoes/:slug',
+        title: 'Situação | Minha Vida em Dia',
+        loadComponent: () => import('./features/catalog/situacao-detalhe').then(m => m.SituacaoDetalhePagina)
+      },
+      {
+        path: 'situacoes/:slug/comecar',
+        title: 'Questionário | Minha Vida em Dia',
+        loadComponent: () => import('./features/catalog/questionario').then(m => m.Questionario)
+      },
+      {
+        path: 'planos/:id',
+        title: 'Seu plano | Minha Vida em Dia',
+        loadComponent: () => import('./features/plans/plano-provisorio').then(m => m.PlanoProvisorio)
+      },
+      {
+        path: 'tarefas',
+        title: 'Tarefas | Minha Vida em Dia',
+        data: { titulo: 'Tarefas' },
+        loadComponent: () => import('./shared/em-breve').then(m => m.EmBreve)
+      },
+      {
+        path: 'historico',
+        title: 'Histórico | Minha Vida em Dia',
+        data: { titulo: 'Histórico' },
+        loadComponent: () => import('./shared/em-breve').then(m => m.EmBreve)
+      }
+    ]
   },
 
   // Temporárias de desenvolvimento (saem antes do lançamento)

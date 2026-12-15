@@ -1,0 +1,21 @@
+:host { display: block; }
+
+.voltar { display: inline-flex; align-items: center; gap: var(--space-1); margin-bottom: var(--space-4); color: var(--muted); font-size: 14px; text-decoration: none; }
+.voltar:hover { color: var(--text); }
+
+.bloco { display: grid; gap: var(--space-3); justify-items: start; }
+
+.cabeca { display: flex; gap: var(--space-4); align-items: flex-start; margin-bottom: var(--space-6); }
+.tile.grande { width: 56px; height: 56px; border-radius: 14px; }
+.tile.grande .ic { width: 28px; height: 28px; }
+.titulos { display: grid; gap: var(--space-2); }
+.selos { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.etapas-bloco { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
+.etapas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.etapas li { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.numero { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 600; }
+
+@media (max-width: 760px) {
+  .acoes .btn { width: 100%; }
+}

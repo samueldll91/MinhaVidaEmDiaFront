@@ -1,0 +1,134 @@
+<section class="questionario">
+  <div class="topo">
+    <button class="btn btn-texto" type="button" (click)="voltar()" [disabled]="enviando()">
+      <svg class="ic" lucideIcon="arrow-left"></svg>
+      Voltar
+    </button>
+    @if (situacao(); as s) {
+      <span class="muted small">{{ s.nome }}</span>
+    }
+  </div>
+
+  @if (carregando()) {
+    <div class="esqueleto" aria-busy="true"></div>
+  } @else if (erroCarga(); as mensagem) {
+    <div class="bloco">
+      <div class="aviso aviso-erro" role="alert">{{ mensagem }}</div>
+      <a class="btn btn-secundario" routerLink="/situacoes">Ver as situações</a>
+    </div>
+  } @else if (pergunta(); as p) {
+    <div class="progresso">
+      <div
+        class="barra"
+        role="progressbar"
+        aria-label="Progresso do questionário"
+        aria-valuemin="1"
+        [attr.aria-valuemax]="total()"
+        [attr.aria-valuenow]="indice() + 1"
+      >
+        <i [style.width.%]="progresso()"></i>
+      </div>
+      <span class="small muted">Pergunta {{ indice() + 1 }} de {{ total() }}</span>
+    </div>
+
+    <form (submit)="avancar($event)" novalidate>
+      <h1 id="pergunta-titulo" tabindex="-1">{{ p.texto }}</h1>
+      @if (p.explicacao) {
+        <p class="muted" id="pergunta-explicacao">{{ p.explicacao }}</p>
+      }
+
+      @if (p.tipo === 'Data') {
+        <div class="campo">
+          <input
+            id="resposta"
+            type="date"
+            [min]="hoje"
+            [max]="limiteData"
+            [value]="valorAtual()"
+            (input)="aoDigitar($event)"
+            aria-labelledby="pergunta-titulo"
+            [attr.aria-invalid]="erroCampo() ? 'true' : null"
+          />
+        </div>
+      } @else if (p.tipo === 'Mes') {
+        <div class="campo">
+          <select
+            id="resposta"
+            (change)="aoDigitar($event)"
+            aria-labelledby="pergunta-titulo"
+            [attr.aria-invalid]="erroCampo() ? 'true' : null"
+          >
+            <option value="" [selected]="valorAtual() === ''">Escolha o mês</option>
+            @for (mes of meses; track mes.valor) {
+              <option [value]="mes.valor" [selected]="mes.valor === valorAtual()">{{ mes.rotulo }}</option>
+            }
+          </select>
+        </div>
+      } @else if (p.tipo === 'Numero') {
+        <div class="campo">
+          <input
+            id="resposta"
+            type="number"
+            inputmode="numeric"
+            [attr.min]="p.minimo"
+            [attr.max]="p.maximo"
+            [value]="valorAtual()"
+            (input)="aoDigitar($event)"
+            aria-labelledby="pergunta-titulo"
+            [attr.aria-invalid]="erroCampo() ? 'true' : null"
+          />
+        </div>
+      } @else if (p.tipo === 'Texto') {
+        <div class="campo">
+          <input
+            id="resposta"
+            type="text"
+            maxlength="500"
+            [value]="valorAtual()"
+            (input)="aoDigitar($event)"
+            aria-labelledby="pergunta-titulo"
+            [attr.aria-invalid]="erroCampo() ? 'true' : null"
+          />
+        </div>
+      } @else if (p.tipo === 'SimNao' || p.tipo === 'EscolhaUnica') {
+        <div class="opcoes" role="radiogroup" aria-labelledby="pergunta-titulo">
+          @for (opcao of p.opcoes; track opcao.valor) {
+            <button
+              type="button"
+              class="opcao"
+              role="radio"
+              [attr.aria-checked]="valorAtual() === opcao.valor"
+              (click)="definir(opcao.valor)"
+            >
+              {{ opcao.rotulo }}
+            </button>
+          }
+        </div>
+      } @else {
+        <div class="aviso aviso-atencao" role="note">Este tipo de pergunta ainda não é suportado.</div>
+      }
+
+      @if (erroCampo(); as mensagem) {
+        <p class="campo-erro" role="alert">{{ mensagem }}</p>
+      }
+
+      @if (erroApi(); as mensagemApi) {
+        <div class="aviso aviso-erro" role="alert">{{ mensagemApi }}</div>
+      }
+
+      <div class="acoes">
+        <button class="btn btn-primario" type="submit" [disabled]="enviando()">
+          @if (ultima()) {
+            {{ enviando() ? 'Montando seu plano...' : 'Ver meu plano' }}
+          } @else {
+            Continuar
+          }
+        </button>
+
+        @if (!p.obrigatoria) {
+          <button class="btn btn-texto" type="button" (click)="pular()" [disabled]="enviando()">Pular</button>
+        }
+      </div>
+    </form>
+  }
+</section>

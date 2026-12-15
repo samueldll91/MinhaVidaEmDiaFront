@@ -1,0 +1,44 @@
+<header class="cabecalho">
+  <h1>O que você quer resolver?</h1>
+  <p class="muted">Escolha uma situação. Montamos o caminho com você.</p>
+</header>
+
+@if (carregando()) {
+  <div class="grade" aria-busy="true">
+    <div class="esqueleto"></div>
+    <div class="esqueleto"></div>
+    <div class="esqueleto"></div>
+  </div>
+} @else if (erro(); as mensagem) {
+  <div class="erro">
+    <div class="aviso aviso-erro" role="alert">{{ mensagem }}</div>
+    <button class="btn btn-secundario" type="button" (click)="carregar()">Tentar de novo</button>
+  </div>
+} @else if (categorias().length === 0) {
+  <p class="muted">Ainda não há situações disponíveis. Volte em breve.</p>
+} @else {
+  @for (categoria of categorias(); track categoria.id) {
+    <section class="categoria" [attr.aria-labelledby]="'categoria-' + categoria.id">
+      <h2 [id]="'categoria-' + categoria.id">{{ categoria.nome }}</h2>
+
+      <div class="grade">
+        @for (situacao of categoria.situacoes; track situacao.slug) {
+          <a class="cartao situacao" [routerLink]="['/situacoes', situacao.slug]">
+            <span class="tile"><svg class="ic" [lucideIcon]="situacao.icone"></svg></span>
+            <div class="texto">
+              <h3>{{ situacao.nome }}</h3>
+              <p class="muted small">{{ situacao.descricao }}</p>
+              <div class="meta">
+                @if (situacao.recorrente) {
+                  <span class="selo">Todo mês</span>
+                } @else if (situacao.tempoEstimadoDias) {
+                  <span class="selo selo-neutro">{{ duracao(situacao.tempoEstimadoDias) }}</span>
+                }
+              </div>
+            </div>
+          </a>
+        }
+      </div>
+    </section>
+  }
+}

@@ -1,0 +1,52 @@
+<a class="voltar" routerLink="/situacoes">
+  <svg class="ic" lucideIcon="arrow-left"></svg>
+  Situações
+</a>
+
+@if (carregando()) {
+  <div class="esqueleto" aria-busy="true"></div>
+} @else if (naoEncontrada()) {
+  <section class="bloco">
+    <h1>Não encontramos essa situação</h1>
+    <p class="muted">Ela pode ter saído do ar ou o endereço está incorreto.</p>
+    <a class="btn btn-secundario" routerLink="/situacoes">Ver as situações</a>
+  </section>
+} @else if (erro(); as mensagem) {
+  <section class="bloco">
+    <div class="aviso aviso-erro" role="alert">{{ mensagem }}</div>
+    <button class="btn btn-secundario" type="button" (click)="carregar()">Tentar de novo</button>
+  </section>
+} @else if (situacao(); as s) {
+  <header class="cabeca">
+    <span class="tile grande"><svg class="ic" [lucideIcon]="s.icone"></svg></span>
+    <div class="titulos">
+      <div class="selos">
+        <span class="selo selo-neutro">{{ s.categoria }}</span>
+        @if (s.recorrente) {
+          <span class="selo">Todo mês</span>
+        } @else if (s.tempoEstimadoDias) {
+          <span class="selo selo-neutro">{{ duracao(s.tempoEstimadoDias) }}</span>
+        }
+      </div>
+      <h1>{{ s.nome }}</h1>
+      <p class="muted">{{ s.descricao }}</p>
+    </div>
+  </header>
+
+  <section class="etapas-bloco" aria-labelledby="titulo-etapas">
+    <h2 id="titulo-etapas">O que você vai organizar</h2>
+    <ol class="etapas">
+      @for (titulo of s.etapasPrevistas; track $index) {
+        <li>
+          <span class="numero">{{ $index + 1 }}</span>
+          <span>{{ titulo }}</span>
+        </li>
+      }
+    </ol>
+    <p class="muted small">As tarefas de cada etapa dependem das suas respostas.</p>
+  </section>
+
+  <div class="acoes">
+    <a class="btn btn-primario" [routerLink]="['/situacoes', s.slug, 'comecar']">Começar</a>
+  </div>
+}
