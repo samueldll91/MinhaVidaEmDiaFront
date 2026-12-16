@@ -162,6 +162,7 @@ button { cursor: pointer; }
 .aviso { padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); font-size: 14px; }
 .aviso-erro { background: var(--danger-soft); color: var(--danger); border-left: 4px solid var(--danger); }
 .aviso-atencao { background: var(--warn-bg); color: var(--warn-text); border-left: 4px solid var(--warn-text); }
+.aviso-sucesso { background: var(--primary-soft); color: var(--primary); border-left: 4px solid var(--primary); }
 
 .cartao {
   background: var(--surface);
@@ -181,6 +182,21 @@ button { cursor: pointer; }
   font-weight: 500;
 }
 .selo-neutro { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+.selo-alerta { background: var(--warn-bg); color: var(--warn-text); }
+
+/* Botão que contém só um ícone (ex.: editar) */
+.btn-icone {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+}
+.btn-icone:hover { background: var(--primary-soft); color: var(--primary); }
 
 /* Quadrado suave que abriga um ícone */
 .tile {

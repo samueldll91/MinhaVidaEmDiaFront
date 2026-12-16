@@ -58,7 +58,12 @@ export const routes: Routes = [
       {
         path: 'planos/:id',
         title: 'Seu plano | Minha Vida em Dia',
-        loadComponent: () => import('./features/plans/plano-provisorio').then(m => m.PlanoProvisorio)
+        loadComponent: () => import('./features/plans/plano').then(m => m.PlanoPagina)
+      },
+      {
+        path: 'planos/:id/ajustar',
+        title: 'Ajustar respostas | Minha Vida em Dia',
+        loadComponent: () => import('./features/catalog/questionario').then(m => m.Questionario)
       },
       {
         path: 'tarefas',

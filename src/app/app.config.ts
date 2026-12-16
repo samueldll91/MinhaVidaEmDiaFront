@@ -6,6 +6,7 @@ import { provideRouter } from '@angular/router';
 import {
   provideLucideIcons,
   LucideArrowLeft,
+  LucideArrowRight,
   LucideCheck,
   LucideChevronDown,
   LucideCircle,
@@ -17,11 +18,13 @@ import {
   LucideHouse,
   LucideLogOut,
   LucidePackage,
+  LucidePencil,
   LucidePlane,
   LucidePlus,
   LucideReceipt,
   LucideTriangleAlert,
-  LucideWallet
+  LucideWallet,
+  LucideX
 } from '@lucide/angular';
 
 import { routes } from './app.routes';
@@ -41,6 +44,7 @@ export const appConfig: ApplicationConfig = {
     // Só os ícones listados entram no pacote final. Para usar um novo, importe-o aqui.
     provideLucideIcons(
       LucideArrowLeft,
+      LucideArrowRight,
       LucideCheck,
       LucideChevronDown,
       LucideCircle,
@@ -52,11 +56,13 @@ export const appConfig: ApplicationConfig = {
       LucideHouse,
       LucideLogOut,
       LucidePackage,
+      LucidePencil,
       LucidePlane,
       LucidePlus,
       LucideReceipt,
       LucideTriangleAlert,
-      LucideWallet
+      LucideWallet,
+      LucideX
     )
   ]
 };

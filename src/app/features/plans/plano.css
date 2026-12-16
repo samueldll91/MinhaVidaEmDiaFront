@@ -1,0 +1,45 @@
+:host { display: block; }
+
+.voltar { display: inline-flex; align-items: center; gap: var(--space-1); margin-bottom: var(--space-4); color: var(--muted); font-size: 14px; text-decoration: none; }
+.voltar:hover { color: var(--text); }
+
+.bloco { display: grid; gap: var(--space-3); justify-items: start; }
+
+.cabeca { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+.titulos { display: grid; gap: var(--space-1); justify-items: start; }
+
+.previa { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.acoes-plano { margin-bottom: var(--space-4); }
+.aviso-sucesso { margin-bottom: var(--space-4); }
+
+.etapas { display: grid; gap: var(--space-3); }
+.etapa { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+summary { display: flex; align-items: center; gap: var(--space-3); min-height: 52px; padding: 0 var(--space-4); cursor: pointer; list-style: none; font-weight: 600; }
+summary::-webkit-details-marker { display: none; }
+.etapa-titulo { flex: 1; }
+.seta { color: var(--muted); transition: transform .2s; }
+.etapa[open] .seta { transform: rotate(180deg); }
+
+.tarefas { list-style: none; margin: 0; padding: 0 var(--space-4) var(--space-2); display: grid; }
+.tarefa { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--border); }
+.tarefa input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--primary); flex: none; cursor: pointer; }
+.tarefa input:disabled { cursor: not-allowed; }
+.tarefa label { flex: 1; display: grid; gap: 2px; cursor: pointer; }
+.tarefa-titulo { font-weight: 500; }
+.tarefa.feita .tarefa-titulo { color: var(--muted); text-decoration: line-through; font-weight: 400; }
+.prazo { color: var(--muted); font-variant-numeric: tabular-nums; }
+.prazo.atrasada { color: var(--danger); font-weight: 500; }
+.prazo.hoje { color: var(--warn-text); font-weight: 500; }
+
+.dialogo { width: min(480px, calc(100vw - 32px)); padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); }
+.dialogo::backdrop { background: rgba(0, 0, 0, .45); }
+.dialogo form, .dialogo-corpo { display: grid; gap: var(--space-4); }
+.dialogo-topo { display: flex; align-items: center; justify-content: space-between; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+
+@media (max-width: 760px) {
+  .cabeca { align-items: flex-start; }
+  .acoes .btn { flex: 1 1 100%; }
+  .duas { grid-template-columns: 1fr; }
+}

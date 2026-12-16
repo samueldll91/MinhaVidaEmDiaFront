@@ -4,11 +4,12 @@ import { LucideDynamicIcon } from '@lucide/angular';
 
 import { AuthService } from '../core/auth/auth.service';
 import { Logo } from '../shared/logo/logo';
+import { ToastHost } from '../shared/toast-host';
 
 // A "casca" da área logada: barra lateral no computador, barra inferior no celular
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, LucideDynamicIcon, Logo],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, LucideDynamicIcon, Logo, ToastHost],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './shell.html',
   styleUrl: './shell.css'

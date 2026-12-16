@@ -49,3 +49,25 @@ export function formatarData(iso: string): string {
   const [ano, mes, dia] = iso.split('-');
   return `${dia}/${mes}/${ano}`;
 }
+
+function diaSerial(iso: string): number {
+  const [ano, mes, dia] = iso.split('-').map(Number);
+  return Date.UTC(ano, mes - 1, dia) / 86_400_000;
+}
+
+// Quantos dias faltam até a data (negativo = já passou)
+export function diasAte(iso: string): number {
+  return Math.round(diaSerial(iso) - diaSerial(hojeIso()));
+}
+
+// "Hoje", "Amanhã", "Em 5 dias", "Atrasada há 2 dias" ou a data completa
+export function descreverPrazo(iso: string): string {
+  const dias = diasAte(iso);
+
+  if (dias === 0) return 'Hoje';
+  if (dias === 1) return 'Amanhã';
+  if (dias > 1 && dias <= 14) return `Em ${dias} dias`;
+  if (dias < 0) return `Atrasada há ${-dias} ${dias === -1 ? 'dia' : 'dias'}`;
+
+  return formatarData(iso);
+}

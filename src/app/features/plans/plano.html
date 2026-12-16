@@ -1,0 +1,172 @@
+<a class="voltar" routerLink="/inicio">
+  <svg class="ic" lucideIcon="arrow-left"></svg>
+  Início
+</a>
+
+@if (carregando()) {
+  <div class="esqueleto" aria-busy="true"></div>
+} @else if (erro(); as mensagem) {
+  <section class="bloco">
+    <div class="aviso aviso-erro" role="alert">{{ mensagem }}</div>
+    <a class="btn btn-secundario" routerLink="/situacoes">Ver as situações</a>
+  </section>
+} @else if (plano(); as p) {
+  <header class="cabeca">
+    <div class="titulos">
+      <span class="selo" [class.selo-neutro]="p.status === 'Rascunho'">{{ rotuloStatus(p.status) }}</span>
+      <h1>{{ p.titulo }}</h1>
+      @if (textoData(p); as texto) {
+        <p class="muted">{{ texto }}</p>
+      }
+      <p class="muted small">{{ concluidas() }} de {{ total() }} tarefas concluídas</p>
+    </div>
+    <app-anel-progresso [percentual]="percentual()" [tamanho]="96" />
+  </header>
+
+  @if (p.status === 'Rascunho') {
+    <section class="cartao previa" aria-labelledby="titulo-previa">
+      <div>
+        <h2 id="titulo-previa">Esta é a prévia do seu plano</h2>
+        <p class="muted small">Confira as tarefas e as datas. Quando estiver tudo certo, ative o plano para começar.</p>
+      </div>
+
+      @if (antecipadas() > 0) {
+        <div class="aviso aviso-atencao" role="note">
+          Alguns prazos já tinham passado. Colocamos {{ antecipadas() }}
+          {{ antecipadas() === 1 ? 'tarefa' : 'tarefas' }} para hoje.
+        </div>
+      }
+
+      <div class="acoes">
+        <button class="btn btn-primario" type="button" (click)="ativar()" [disabled]="processando()">
+          {{ processando() ? 'Ativando...' : 'Ativar plano' }}
+        </button>
+        <a class="btn btn-secundario" [routerLink]="['/planos', p.id, 'ajustar']">Ajustar respostas</a>
+        <button class="btn btn-texto" type="button" (click)="pedirDescarte()" [disabled]="processando()">Descartar</button>
+      </div>
+    </section>
+  }
+
+  @if (p.status === 'Concluido') {
+    <div class="aviso aviso-sucesso" role="status">Plano concluído. Tudo em dia.</div>
+  }
+
+  @if (p.recorrente && p.status !== 'Rascunho') {
+    <div class="acoes-plano">
+      <button class="btn btn-secundario" type="button" (click)="proximoMes()" [disabled]="processando()">
+        Começar o próximo mês
+        <svg class="ic" lucideIcon="arrow-right"></svg>
+      </button>
+    </div>
+  }
+
+  <div class="etapas">
+    @for (etapa of p.etapas; track etapa.id) {
+      <details class="etapa" [open]="etapa.id === etapaAbertaInicial()">
+        <summary>
+          <span class="etapa-titulo">{{ etapa.titulo }}</span>
+          <span class="etapa-contagem small muted">{{ contagem(etapa) }}</span>
+          <svg class="ic seta" lucideIcon="chevron-down"></svg>
+        </summary>
+
+        <ul class="tarefas">
+          @for (tarefa of etapa.tarefas; track tarefa.id) {
+            <li class="tarefa" [class.feita]="tarefa.status === 'Concluida'">
+              <input
+                type="checkbox"
+                [id]="'tarefa-' + tarefa.id"
+                [checked]="tarefa.status === 'Concluida'"
+                [disabled]="p.status === 'Rascunho' || ocupadas().has(tarefa.id)"
+                (change)="alternar(tarefa)"
+              />
+              <label [for]="'tarefa-' + tarefa.id">
+                <span class="tarefa-titulo">{{ tarefa.titulo }}</span>
+                <span class="prazo small" [class]="classePrazo(tarefa)">
+                  {{ tarefa.status === 'Concluida' ? 'Concluída' : descreverPrazo(tarefa.dataVencimento) }}
+                </span>
+                @if (tarefa.descricao) {
+                  <span class="descricao small muted">{{ tarefa.descricao }}</span>
+                }
+              </label>
+
+              @if (tarefa.prioridade === 'Alta' && tarefa.status === 'Pendente') {
+                <span class="selo selo-alerta">Alta</span>
+              }
+
+              @if (p.status === 'Ativo') {
+                <button class="btn-icone" type="button" (click)="editar(tarefa)" [attr.aria-label]="'Editar a tarefa ' + tarefa.titulo">
+                  <svg class="ic" lucideIcon="pencil"></svg>
+                </button>
+              }
+            </li>
+          }
+        </ul>
+      </details>
+    }
+  </div>
+}
+
+<dialog #dialogoEdicao class="dialogo" aria-labelledby="titulo-edicao">
+  <form [formGroup]="formEdicao" (ngSubmit)="salvarEdicao()" novalidate>
+    <div class="dialogo-topo">
+      <h2 id="titulo-edicao">Editar tarefa</h2>
+      <button class="btn-icone" type="button" (click)="fecharEdicao()" aria-label="Fechar">
+        <svg class="ic" lucideIcon="x"></svg>
+      </button>
+    </div>
+
+    @if (erroEdicao(); as mensagemEdicao) {
+      <div class="aviso aviso-erro" role="alert">{{ mensagemEdicao }}</div>
+    }
+
+    <div class="campo">
+      <label for="edicao-titulo">Título</label>
+      <input id="edicao-titulo" type="text" formControlName="titulo" [attr.aria-invalid]="erroDoCampo('titulo') ? 'true' : null" />
+      @if (erroDoCampo('titulo'); as mensagemCampo) {
+        <span class="campo-erro">{{ mensagemCampo }}</span>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="edicao-descricao">Descrição (opcional)</label>
+      <input id="edicao-descricao" type="text" formControlName="descricao" />
+    </div>
+
+    <div class="duas">
+      <div class="campo">
+        <label for="edicao-data">Data</label>
+        <input id="edicao-data" type="date" formControlName="dataVencimento" [max]="limiteData" [attr.aria-invalid]="erroDoCampo('dataVencimento') ? 'true' : null" />
+        @if (erroDoCampo('dataVencimento'); as mensagemCampo) {
+          <span class="campo-erro">{{ mensagemCampo }}</span>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="edicao-prioridade">Prioridade</label>
+        <select id="edicao-prioridade" formControlName="prioridade">
+          <option value="Baixa">Baixa</option>
+          <option value="Media">Média</option>
+          <option value="Alta">Alta</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="acoes">
+      <button class="btn btn-primario" type="submit" [disabled]="salvandoEdicao()">
+        {{ salvandoEdicao() ? 'Salvando...' : 'Salvar' }}
+      </button>
+      <button class="btn btn-secundario" type="button" (click)="fecharEdicao()">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog #dialogoDescartar class="dialogo" aria-labelledby="titulo-descartar">
+  <div class="dialogo-corpo">
+    <h2 id="titulo-descartar">Descartar esta prévia?</h2>
+    <p class="muted">As suas respostas e as tarefas desta prévia serão apagadas. Você poderá começar de novo quando quiser.</p>
+    <div class="acoes">
+      <button class="btn btn-primario" type="button" (click)="confirmarDescarte()" [disabled]="processando()">Descartar</button>
+      <button class="btn btn-secundario" type="button" (click)="cancelarDescarte()">Cancelar</button>
+    </div>
+  </div>
+</dialog>

@@ -119,7 +119,7 @@
       <div class="acoes">
         <button class="btn btn-primario" type="submit" [disabled]="enviando()">
           @if (ultima()) {
-            {{ enviando() ? 'Montando seu plano...' : 'Ver meu plano' }}
+            {{ enviando() ? (ajustando ? 'Atualizando...' : 'Montando seu plano...') : (ajustando ? 'Atualizar plano' : 'Ver meu plano') }}
           } @else {
             Continuar
           }
