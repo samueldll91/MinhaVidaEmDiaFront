@@ -1,0 +1,15 @@
+:host { display: block; }
+
+.cabecalho { display: grid; gap: var(--space-1); margin-bottom: var(--space-5); }
+
+.itens { display: grid; gap: var(--space-3); }
+.item { display: flex; align-items: center; gap: var(--space-4); }
+.texto { flex: 1; display: grid; gap: 2px; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+
+.vazio { display: grid; gap: var(--space-3); justify-items: start; }
+
+@media (max-width: 760px) {
+  .item { flex-wrap: wrap; }
+  .acoes { width: 100%; }
+}

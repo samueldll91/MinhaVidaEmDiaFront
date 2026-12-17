@@ -1,0 +1,47 @@
+<header class="cabecalho">
+  <h1>Histórico</h1>
+  <p class="muted">Os planos que você já concluiu.</p>
+</header>
+
+@if (carregando()) {
+  <div class="esqueleto" aria-busy="true"></div>
+} @else if (erro(); as mensagem) {
+  <div class="vazio">
+    <div class="aviso aviso-erro" role="alert">{{ mensagem }}</div>
+    <button class="btn btn-secundario" type="button" (click)="carregar()">Tentar de novo</button>
+  </div>
+} @else if (lista().length === 0) {
+  <div class="cartao vazio">
+    <h2>Nada por aqui ainda</h2>
+    <p class="muted">
+      Quando você concluir todas as tarefas de um plano, ele aparece aqui. Os planos que estão em andamento
+      ficam na tela inicial.
+    </p>
+    <div class="acoes">
+      <a class="btn btn-primario" routerLink="/inicio">Ver planos em andamento</a>
+      <a class="btn btn-secundario" routerLink="/situacoes">Escolher uma situação</a>
+    </div>
+  </div>
+} @else {
+  <div class="itens">
+    @for (plano of lista(); track plano.id) {
+      <article class="cartao item">
+        <app-anel-progresso [percentual]="plano.progressoPercentual" [tamanho]="56" />
+
+        <div class="texto">
+          <h3>{{ plano.titulo }}</h3>
+          <p class="muted small">Concluído em {{ dataConclusao(plano) }} · {{ plano.totalTarefas }} tarefas</p>
+        </div>
+
+        <div class="acoes">
+          <a class="btn btn-secundario" [routerLink]="['/planos', plano.id]">Ver plano</a>
+          @if (plano.recorrente) {
+            <button class="btn btn-texto" type="button" (click)="proximoMes(plano)" [disabled]="processando()">
+              Começar o próximo mês
+            </button>
+          }
+        </div>
+      </article>
+    }
+  </div>
+}

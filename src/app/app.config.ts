@@ -23,6 +23,7 @@ import {
   LucidePlus,
   LucideReceipt,
   LucideTriangleAlert,
+  LucideUser,
   LucideWallet,
   LucideX
 } from '@lucide/angular';
@@ -61,6 +62,7 @@ export const appConfig: ApplicationConfig = {
       LucidePlus,
       LucideReceipt,
       LucideTriangleAlert,
+      LucideUser,
       LucideWallet,
       LucideX
     )

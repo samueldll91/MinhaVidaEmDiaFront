@@ -1,0 +1,38 @@
+<header class="cabecalho">
+  <h1>Tarefas</h1>
+  <p class="muted">Tudo o que falta, de todos os seus planos.</p>
+</header>
+
+<nav class="filtros" aria-label="Filtrar tarefas">
+  @for (f of filtros; track f.chave) {
+    <a
+      class="chip"
+      [class.ativo]="filtro() === f.chave"
+      [attr.aria-current]="filtro() === f.chave ? 'true' : null"
+      routerLink="/tarefas"
+      [queryParams]="{ filtro: f.chave }"
+    >
+      {{ f.rotulo }}
+    </a>
+  }
+</nav>
+
+@if (carregando()) {
+  <div class="esqueleto" aria-busy="true"></div>
+} @else if (erro(); as mensagem) {
+  <div class="erro">
+    <div class="aviso aviso-erro" role="alert">{{ mensagem }}</div>
+    <button class="btn btn-secundario" type="button" (click)="carregar()">Tentar de novo</button>
+  </div>
+} @else if (lista().length === 0) {
+  <div class="cartao vazio">
+    <p class="muted">{{ textoVazio() }}</p>
+    <a class="btn btn-secundario" routerLink="/situacoes">Escolher uma situação</a>
+  </div>
+} @else {
+  <div class="cartao lista" role="list">
+    @for (tarefa of lista(); track tarefa.id) {
+      <app-tarefa-linha [tarefa]="tarefa" />
+    }
+  </div>
+}

@@ -1,0 +1,92 @@
+@if (carregando()) {
+  <div class="pilha" aria-busy="true">
+    <div class="esqueleto"></div>
+    <div class="esqueleto"></div>
+  </div>
+} @else if (erro(); as mensagem) {
+  <div class="pilha">
+    <div class="aviso aviso-erro" role="alert">{{ mensagem }}</div>
+    <button class="btn btn-secundario" type="button" (click)="carregar()">Tentar de novo</button>
+  </div>
+} @else if (dados(); as d) {
+  <header class="cabecalho">
+    <h1>Olá, {{ d.nome }}.</h1>
+    <p class="muted">{{ resumo() }}</p>
+  </header>
+
+  @for (previa of d.emPreparacao; track previa.id) {
+    <div class="aviso aviso-atencao previa" role="note">
+      <span>Você deixou uma prévia em preparação: <strong>{{ previa.titulo }}</strong>.</span>
+      <a class="btn btn-secundario" [routerLink]="['/planos', previa.id]">Continuar</a>
+    </div>
+  }
+
+  @if (d.totalAtrasadas > 0) {
+    <section class="secao" aria-labelledby="titulo-atrasadas">
+      <div class="cabeca-secao">
+        <h2 id="titulo-atrasadas">Precisa de atenção</h2>
+        <a class="small" routerLink="/tarefas" [queryParams]="{ filtro: 'atrasadas' }">Ver todas ({{ d.totalAtrasadas }})</a>
+      </div>
+      <div class="cartao lista" role="list">
+        @for (tarefa of d.atrasadas; track tarefa.id) {
+          <app-tarefa-linha [tarefa]="tarefa" (alterada)="recarregarSilencioso()" />
+        }
+      </div>
+    </section>
+  }
+
+  <div class="colunas">
+    <section class="secao" aria-labelledby="titulo-andamento">
+      <h2 id="titulo-andamento">Em andamento</h2>
+
+      @if (d.emAndamento.length === 0) {
+        <div class="cartao vazio">
+          <p class="muted">Você ainda não tem um plano em andamento.</p>
+          <a class="btn btn-primario" routerLink="/situacoes">Escolher uma situação</a>
+        </div>
+      } @else {
+        @for (plano of d.emAndamento; track plano.id) {
+          <a class="cartao plano" [routerLink]="['/planos', plano.id]">
+            <app-anel-progresso [percentual]="plano.progressoPercentual" [tamanho]="64" />
+            <div class="plano-texto">
+              <h3>{{ plano.titulo }}</h3>
+              <p class="muted small">{{ plano.tarefasConcluidas }} de {{ plano.totalTarefas }} tarefas</p>
+              @if (textoDias(plano); as texto) {
+                <p class="muted small">{{ texto }}</p>
+              }
+            </div>
+          </a>
+        }
+      }
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-proximas">
+      <h2 id="titulo-proximas">Próximas tarefas</h2>
+
+      @if (d.proximas.length === 0) {
+        <p class="muted">Nenhuma tarefa por vir.</p>
+      } @else {
+        <div class="cartao lista" role="list">
+          @for (tarefa of d.proximas; track tarefa.id) {
+            <app-tarefa-linha [tarefa]="tarefa" (alterada)="recarregarSilencioso()" />
+          }
+        </div>
+        <a class="small" routerLink="/tarefas">Ver todas as tarefas</a>
+      }
+    </section>
+  </div>
+
+  @if (d.recomendadas.length > 0) {
+    <section class="secao" aria-labelledby="titulo-sugeridas">
+      <h2 id="titulo-sugeridas">Sugeridas para você</h2>
+      <div class="sugeridas">
+        @for (situacao of d.recomendadas; track situacao.slug) {
+          <a class="cartao sugerida" [routerLink]="['/situacoes', situacao.slug]">
+            <span class="tile"><svg class="ic" [lucideIcon]="situacao.icone"></svg></span>
+            <h3>{{ situacao.nome }}</h3>
+          </a>
+        }
+      </div>
+    </section>
+  }
+}

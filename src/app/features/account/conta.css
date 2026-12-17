@@ -1,0 +1,19 @@
+:host { display: block; }
+
+.cabecalho { margin-bottom: var(--space-5); }
+
+.blocos { display: grid; gap: var(--space-4); max-width: 640px; }
+.cartao { display: grid; gap: var(--space-3); }
+.perigo { border-color: var(--danger); }
+
+.dados { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: 0; }
+.dados dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+
+.dialogo { width: min(440px, calc(100vw - 32px)); padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); }
+.dialogo::backdrop { background: rgba(0, 0, 0, .45); }
+.dialogo form { display: grid; gap: var(--space-4); }
+.acoes { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+@media (max-width: 760px) {
+  .acoes .btn { flex: 1 1 100%; }
+}

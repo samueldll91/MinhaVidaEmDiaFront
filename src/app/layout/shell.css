@@ -37,7 +37,9 @@
   padding: var(--space-3) var(--space-2) 0;
   border-top: 1px solid var(--border);
 }
-.nome { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nome { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); text-decoration: none; }
+.nome:hover, .nome.ativo { color: var(--primary); }
+.acoes-mobile { display: flex; }
 .sair { justify-content: flex-start; padding: 0 var(--space-2); margin-left: calc(var(--space-2) * -1); color: var(--muted); }
 
 .topo-mobile { display: none; }

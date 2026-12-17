@@ -38,7 +38,7 @@ export const routes: Routes = [
       {
         path: 'inicio',
         title: 'Início | Minha Vida em Dia',
-        loadComponent: () => import('./features/dashboard/dashboard-provisorio').then(m => m.DashboardProvisorio)
+        loadComponent: () => import('./features/dashboard/inicio').then(m => m.Inicio)
       },
       {
         path: 'situacoes',
@@ -68,14 +68,17 @@ export const routes: Routes = [
       {
         path: 'tarefas',
         title: 'Tarefas | Minha Vida em Dia',
-        data: { titulo: 'Tarefas' },
-        loadComponent: () => import('./shared/em-breve').then(m => m.EmBreve)
+        loadComponent: () => import('./features/tasks/tarefas').then(m => m.Tarefas)
       },
       {
         path: 'historico',
         title: 'Histórico | Minha Vida em Dia',
-        data: { titulo: 'Histórico' },
-        loadComponent: () => import('./shared/em-breve').then(m => m.EmBreve)
+        loadComponent: () => import('./features/history/historico').then(m => m.Historico)
+      },
+      {
+        path: 'conta',
+        title: 'Minha conta | Minha Vida em Dia',
+        loadComponent: () => import('./features/account/conta').then(m => m.Conta)
       }
     ]
   },

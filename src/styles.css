@@ -137,6 +137,7 @@ button { cursor: pointer; }
 .btn-secundario:hover:not(:disabled) { border-color: var(--muted); }
 .btn-texto:hover:not(:disabled) { background: var(--primary-soft); }
 .btn-bloco { width: 100%; }
+.btn-perigo { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
 
 /* Campos de formulário: rótulo sempre visível, erro logo abaixo */

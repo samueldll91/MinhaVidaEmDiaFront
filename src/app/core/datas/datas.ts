@@ -71,3 +71,8 @@ export function descreverPrazo(iso: string): string {
 
   return formatarData(iso);
 }
+
+// "2026-12-15T21:33:00Z" (instante em UTC vindo da API) -> "15/12/2026" no calendário de quem está olhando
+export function dataLocalDe(instanteUtc: string): string {
+  return formatarData(paraIso(new Date(instanteUtc)));
+}

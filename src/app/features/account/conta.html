@@ -1,0 +1,75 @@
+<header class="cabecalho">
+  <h1>Minha conta</h1>
+</header>
+
+<div class="blocos">
+  <section class="cartao" aria-labelledby="titulo-dados">
+    <h2 id="titulo-dados">Seus dados</h2>
+    @if (usuario(); as u) {
+      <dl class="dados">
+        <dt class="muted small">Nome</dt>
+        <dd>{{ u.nome }}</dd>
+        <dt class="muted small">E-mail</dt>
+        <dd>{{ u.email }}</dd>
+      </dl>
+    }
+    <div>
+      <button class="btn btn-secundario" type="button" (click)="sair()">Sair</button>
+    </div>
+  </section>
+
+  <section class="cartao" aria-labelledby="titulo-privacidade">
+    <h2 id="titulo-privacidade">Privacidade</h2>
+    <p class="muted">
+      Guardamos só o que o aplicativo precisa: seu nome, e-mail, as respostas dos questionários e os seus
+      planos. Não pedimos documentos nem dados bancários.
+    </p>
+    <div>
+      <a routerLink="/privacidade" target="_blank" rel="noopener">Ler a Política de Privacidade</a>
+    </div>
+  </section>
+
+  <section class="cartao perigo" aria-labelledby="titulo-exclusao">
+    <h2 id="titulo-exclusao">Excluir minha conta</h2>
+    <p class="muted">
+      Apaga a sua conta e tudo o que está nela: planos, tarefas e respostas. Não dá para desfazer.
+    </p>
+    <div>
+      <button class="btn btn-perigo" type="button" (click)="abrirExclusao()">Excluir minha conta</button>
+    </div>
+  </section>
+</div>
+
+<dialog #dialogo class="dialogo" aria-labelledby="titulo-dialogo">
+  <form [formGroup]="form" (ngSubmit)="confirmarExclusao()" novalidate>
+    <h2 id="titulo-dialogo">Excluir sua conta?</h2>
+    <p class="muted">
+      Todos os seus dados serão apagados. Para confirmar que é você, digite a sua senha.
+    </p>
+
+    @if (erro(); as mensagem) {
+      <div class="aviso aviso-erro" role="alert">{{ mensagem }}</div>
+    }
+
+    <div class="campo">
+      <label for="senha-exclusao">Senha</label>
+      <input
+        id="senha-exclusao"
+        type="password"
+        formControlName="senha"
+        autocomplete="current-password"
+        [attr.aria-invalid]="tentou() && form.controls.senha.invalid ? 'true' : null"
+      />
+      @if (tentou() && form.controls.senha.invalid) {
+        <span class="campo-erro">Informe sua senha.</span>
+      }
+    </div>
+
+    <div class="acoes">
+      <button class="btn btn-perigo" type="submit" [disabled]="excluindo()">
+        {{ excluindo() ? 'Excluindo...' : 'Excluir tudo' }}
+      </button>
+      <button class="btn btn-secundario" type="button" (click)="fecharExclusao()">Cancelar</button>
+    </div>
+  </form>
+</dialog>

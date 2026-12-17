@@ -10,7 +10,7 @@
     }
 
     <div class="usuario">
-      <span class="nome">{{ nome() }}</span>
+      <a class="nome" routerLink="/conta" routerLinkActive="ativo" ariaCurrentWhenActive="page">{{ nome() }}</a>
       <button class="btn btn-texto sair" type="button" (click)="sair()">
         <svg class="ic" lucideIcon="log-out"></svg>
         Sair
@@ -21,9 +21,14 @@
   <div class="area">
     <header class="topo-mobile">
       <app-logo />
-      <button class="btn-sair-mobile" type="button" (click)="sair()" aria-label="Sair">
-        <svg class="ic" lucideIcon="log-out"></svg>
-      </button>
+      <div class="acoes-mobile">
+        <a class="btn-sair-mobile" routerLink="/conta" aria-label="Minha conta">
+          <svg class="ic" lucideIcon="user"></svg>
+        </a>
+        <button class="btn-sair-mobile" type="button" (click)="sair()" aria-label="Sair">
+          <svg class="ic" lucideIcon="log-out"></svg>
+        </button>
+      </div>
     </header>
 
     <main class="conteudo">
