@@ -81,11 +81,6 @@ export class AuthService {
     this.usuarioAtual.set(null);
   }
 
-  // SÓ PARA TESTE (entrega 5.1): estraga o token para simular a expiração. Será removido.
-  invalidarTokenParaTeste(): void {
-    if (this.token) this.token = 'token-invalido';
-  }
-
   private aplicarSessao(resposta: AuthResponse): void {
     this.token = resposta.accessToken;
     this.usuarioAtual.set(resposta.usuario);

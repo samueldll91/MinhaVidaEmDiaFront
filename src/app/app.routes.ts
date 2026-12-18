@@ -83,16 +83,5 @@ export const routes: Routes = [
     ]
   },
 
-  // Temporárias de desenvolvimento (saem antes do lançamento)
-  {
-    path: 'guia-visual',
-    loadComponent: () => import('./features/dev/guia-visual').then(m => m.GuiaVisual)
-  },
-  {
-    path: 'protegida',
-    canActivate: [autenticadoGuard],
-    loadComponent: () => import('./features/dev/area-protegida').then(m => m.AreaProtegida)
-  },
-
   { path: '**', redirectTo: '' }
 ];
