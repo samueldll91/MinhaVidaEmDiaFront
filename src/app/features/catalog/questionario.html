@@ -1,9 +1,11 @@
+
 <section class="questionario">
   <div class="topo">
     <button class="btn btn-texto" type="button" (click)="voltar()" [disabled]="enviando()">
       <svg class="ic" lucideIcon="arrow-left"></svg>
       Voltar
     </button>
+
     @if (situacao(); as s) {
       <span class="muted small">{{ s.nome }}</span>
     }
@@ -28,11 +30,13 @@
       >
         <i [style.width.%]="progresso()"></i>
       </div>
+
       <span class="small muted">Pergunta {{ indice() + 1 }} de {{ total() }}</span>
     </div>
 
     <form (submit)="avancar($event)" novalidate>
       <h1 id="pergunta-titulo" tabindex="-1">{{ p.texto }}</h1>
+
       @if (p.explicacao) {
         <p class="muted" id="pergunta-explicacao">{{ p.explicacao }}</p>
       }
@@ -50,27 +54,24 @@
             [attr.aria-invalid]="erroCampo() ? 'true' : null"
           />
         </div>
-      
-} @else if (p.tipo === 'Mes') {
-  <div class="campo">
-    <select
-      id="resposta"
-      [value]="valorAtual()"
-      (change)="aoDigitar($event)"
-      aria-labelledby="pergunta-titulo"
-      [attr.aria-invalid]="erroCampo() ? 'true' : null"
-    >
-      <option value="">Escolha o mês</option>
+      } @else if (p.tipo === 'Mes') {
+        <div class="campo">
+          <select
+            id="resposta"
+            [value]="valorAtual()"
+            (change)="aoDigitar($event)"
+            aria-labelledby="pergunta-titulo"
+            [attr.aria-invalid]="erroCampo() ? 'true' : null"
+          >
+            <option value="">Escolha o mês</option>
 
-      @for (mes of meses; track mes.valor) {
-        <option [value]="mes.valor">
-          {{ mes.rotulo }}
-        </option>
-      }
-    </select>
-  </div>
-}
-
+            @for (mes of meses; track mes.valor) {
+              <option [value]="mes.valor">
+                {{ mes.rotulo }}
+              </option>
+            }
+          </select>
+        </div>
       } @else if (p.tipo === 'Numero') {
         <div class="campo">
           <input
@@ -112,7 +113,9 @@
           }
         </div>
       } @else {
-        <div class="aviso aviso-atencao" role="note">Este tipo de pergunta ainda não é suportado.</div>
+        <div class="aviso aviso-atencao" role="note">
+          Este tipo de pergunta ainda não é suportado.
+        </div>
       }
 
       @if (erroCampo(); as mensagem) {
@@ -133,7 +136,14 @@
         </button>
 
         @if (!p.obrigatoria) {
-          <button class="btn btn-texto" type="button" (click)="pular()" [disabled]="enviando()">Pular</button>
+          <button
+            class="btn btn-texto"
+            type="button"
+            (click)="pular()"
+            [disabled]="enviando()"
+          >
+            Pular
+          </button>
         }
       </div>
     </form>
