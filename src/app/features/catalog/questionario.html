@@ -50,20 +50,27 @@
             [attr.aria-invalid]="erroCampo() ? 'true' : null"
           />
         </div>
-      } @else if (p.tipo === 'Mes') {
-        <div class="campo">
-          <select
-            id="resposta"
-            (change)="aoDigitar($event)"
-            aria-labelledby="pergunta-titulo"
-            [attr.aria-invalid]="erroCampo() ? 'true' : null"
-          >
-            <option value="" [selected]="valorAtual() === ''">Escolha o mês</option>
-            @for (mes of meses; track mes.valor) {
-              <option [value]="mes.valor" [selected]="mes.valor === valorAtual()">{{ mes.rotulo }}</option>
-            }
-          </select>
-        </div>
+      
+} @else if (p.tipo === 'Mes') {
+  <div class="campo">
+    <select
+      id="resposta"
+      [value]="valorAtual()"
+      (change)="aoDigitar($event)"
+      aria-labelledby="pergunta-titulo"
+      [attr.aria-invalid]="erroCampo() ? 'true' : null"
+    >
+      <option value="">Escolha o mês</option>
+
+      @for (mes of meses; track mes.valor) {
+        <option [value]="mes.valor">
+          {{ mes.rotulo }}
+        </option>
+      }
+    </select>
+  </div>
+}
+
       } @else if (p.tipo === 'Numero') {
         <div class="campo">
           <input
