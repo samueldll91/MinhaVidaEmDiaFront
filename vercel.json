@@ -1,8 +1,9 @@
+
 {
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://minhavidaemdia-api-1.onrender.com"
+      "destination": "https://minhavidaemdia-api-1.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
