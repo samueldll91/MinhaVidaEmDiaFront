@@ -1,59 +1,100 @@
-# MinhaVidaEmDiaWeb
+# Minha Vida em Dia
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.43.
+## Descrição do projeto
 
-## Development server
+Plataforma web que transforma situações reais da vida (mudança de casa, viagem, contas do mês) em planos organizados. A pessoa responde a um questionário e recebe etapas, tarefas e prazos calculados, que acompanha até concluir.
 
-To start a local development server, run:
+## Tecnologias utilizadas
 
-```bash
-ng serve
+| Camada | Tecnologias |
+| --- | --- |
+| API | C#, .NET 10, ASP.NET Core, Entity Framework Core (provedor Npgsql), JWT, Swagger |
+| Banco de dados | PostgreSQL (Supabase) |
+| Front-end | Angular 20, TypeScript 5.9, Reactive Forms, Signals, Lucide, fonte Inter |
+
+Arquitetura da API: Controller, Service, Repository e banco, com DTOs separados das entidades.
+
+## Instruções de execução
+
+### Pré-requisitos
+
+- SDK do .NET 10
+- Node.js 24 e Angular CLI 20
+- Um banco PostgreSQL (por exemplo, um projeto no Supabase)
+
+### 1. Configurar os segredos da API
+
+Na pasta do arquivo `.csproj`:
+
+```powershell
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=SEU_HOST;Port=5432;Database=postgres;Username=SEU_USUARIO;Password=SUA_SENHA;SSL Mode=Require"
+dotnet user-secrets set "Jwt:Chave" "UMA_CHAVE_LONGA_E_ALEATORIA"
+dotnet user-secrets set "Jwt:Emissor" "SEU_EMISSOR"
+dotnet user-secrets set "Jwt:Audiencia" "SUA_AUDIENCIA"
+dotnet user-secrets set "Jwt:MinutosAccessToken" "15"
+dotnet user-secrets set "Jwt:DiasRefreshToken" "30"
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 2. Criar o banco
 
-## Code scaffolding
+No Visual Studio, no Console do Gerenciador de Pacotes:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```powershell
+Update-Database
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+O catálogo de situações (`Data/Catalogo/*.json`) é importado quando a API inicia.
 
-```bash
-ng generate --help
+### 3. Rodar a API
+
+```powershell
+dotnet run --launch-profile https
 ```
 
-## Building
+Endereço: `https://localhost:7075`
 
-To build the project run:
+### 4. Rodar o front-end
 
-```bash
-ng build
+Na pasta `minha-vida-em-dia-web`:
+
+```powershell
+npm install
+ng serve --proxy-config proxy.conf.json
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Acesse `http://localhost:4200` no Chrome ou Edge.
 
-## Running unit tests
+## Endpoints da API
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Todos exigem login, exceto cadastro, login, refresh e logout.
 
-```bash
-ng test
-```
+| Método | Rota | Função |
+| --- | --- | --- |
+| POST | `/api/auth/cadastro` | Criar conta |
+| POST | `/api/auth/login` | Entrar |
+| POST | `/api/auth/refresh` | Renovar a sessão |
+| POST | `/api/auth/logout` | Sair |
+| GET | `/api/auth/me` | Dados do usuário logado |
+| GET | `/api/categorias` | Listar categorias |
+| GET | `/api/situacoes/{slug}` | Detalhar uma situação |
+| GET | `/api/situacoes/{slug}/perguntas` | Perguntas da situação |
+| POST | `/api/planejamentos` | Criar rascunho |
+| GET | `/api/planejamentos/{id}` | Consultar plano |
+| PUT | `/api/planejamentos/{id}/respostas` | Salvar respostas |
+| POST | `/api/planejamentos/{id}/ativar` | Ativar plano |
+| POST | `/api/planejamentos/{id}/proximo-mes` | Abrir o mês seguinte |
+| DELETE | `/api/planejamentos/{id}` | Excluir rascunho |
+| GET | `/api/tarefas?filtro=` | Listar tarefas (pendentes, atrasadas, hoje, semana, proximas, concluidas) |
+| PUT | `/api/tarefas/{id}` | Editar tarefa |
+| POST | `/api/tarefas/{id}/concluir` | Concluir tarefa |
+| POST | `/api/tarefas/{id}/reabrir` | Reabrir tarefa |
+| GET | `/api/dashboard` | Resumo do painel |
+| GET | `/api/historico` | Histórico de planos |
+| POST | `/api/conta/excluir` | Excluir conta (pede a senha) |
 
-## Running end-to-end tests
+## Segurança
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Senhas guardadas com hash.
+- Token de acesso de 15 minutos, mantido só na memória do navegador.
+- Refresh token de 30 dias em cookie HttpOnly, Secure e SameSite Strict, trocado a cada uso.
+- Cada consulta é filtrada pelo usuário autenticado.
