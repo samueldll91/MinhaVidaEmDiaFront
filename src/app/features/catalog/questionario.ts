@@ -93,9 +93,16 @@ export class Questionario {
         })
       )
       .subscribe({
-        next: ({ situacao, perguntas }) => {
-          this.situacao.set(situacao);
-          this.perguntas.set(perguntas);
+       next: ({ situacao, perguntas }) => {
+  console.table(perguntas.map((p, i) => ({
+    numero: i + 1,
+    chave: p.chave,
+    texto: p.texto,
+    tipo: p.tipo
+  })));
+
+  this.situacao.set(situacao);
+  this.perguntas.set(perguntas);
 
           if (perguntas.length === 0) {
             this.erroCarga.set('Esta situação ainda não tem perguntas.');
